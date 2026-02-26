@@ -1,0 +1,68 @@
+# User preferences
+.DS_Store
+
+# Dependencies
+node_modules/
+
+# Builds / Caches
+dist/
+coverage/
+.histoire/
+*.tsbuildinfo
+**/.vitepress/cache/
+**/.vitepress/.temp/
+.eslintcache
+
+# Dotenv configs
+.env
+.env.*
+
+# Secrets
+.secret.*
+
+# Logs
+debug
+.clinic
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+lerna-debug.log*
+.pnpm-debug.log*
+
+# IDEs / Editors
+.devcontainer/
+# I want to commit vs code settings
+# .vscode/*
+# !.vscode/extensions.json
+.idea/
+*.code-workspace
+.history/
+*.sublime-settings
+.*.swp
+
+# Environments / Workspaces
+.gitpod.yml
+.netlify
+
+# Temporary files
+TODO
+
+# Docker compose data
+.data
+
+# Docker compose backup files
+**/docker-compose*.backup.*
+
+# Extension registry (applicable once "dev" mode is used to develop on extensions)
+.registry
+
+# Temparary files
+.tmp
+
+# Code review files
+code-review.md
+
+# Build artifacts
+build-info.json
