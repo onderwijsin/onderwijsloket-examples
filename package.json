@@ -27,7 +27,8 @@
 		"fetch:faqs": "tsx src/fetch-filtered-faqs.ts",
 		"fetch:article": "tsx src/fetch-article-by-slug.ts",
 		"fetch:institution": "tsx src/fetch-institution-with-programs.ts",
-		"algolia": "tsx src/algolia-client.ts"
+		"fetch:algolia-token": "tsx src/fetch-algolia-api-key.ts",
+		"search:faqs": "tsx src/search-salary-faqs.ts"
 	},
 	"devDependencies": {
 		"@algolia/client-common": "5.49.1",
