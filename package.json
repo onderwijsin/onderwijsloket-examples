@@ -30,7 +30,8 @@
 		"fetch:algolia-token": "tsx src/fetch-algolia-api-key.ts",
 		"search:faqs": "tsx src/search-salary-faqs.ts",
 		"search:articles": "tsx src/search-articles-with-facets.ts",
-		"search:multiple": "tsx src/search-multiple-indexes.ts"
+		"search:multiple": "tsx src/search-multiple-indexes.ts",
+		"search:programs": "tsx src/search-programs.ts"
 	},
 	"devDependencies": {
 		"@algolia/client-common": "5.49.1",
