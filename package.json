@@ -26,9 +26,12 @@
 		"prepare": "husky || true",
 		"fetch:faqs": "tsx src/fetch-filtered-faqs.ts",
 		"fetch:article": "tsx src/fetch-article-by-slug.ts",
-		"fetch:institution": "tsx src/fetch-institution-with-programs.ts"
+		"fetch:institution": "tsx src/fetch-institution-with-programs.ts",
+		"algolia": "tsx src/algolia-client.ts"
 	},
 	"devDependencies": {
+		"@algolia/client-common": "5.49.1",
+		"@algolia/requester-fetch": "5.49.1",
 		"@commitlint/cli": "20.4.2",
 		"@commitlint/config-conventional": "20.4.2",
 		"@directus/sdk": "21.1.0",
@@ -46,6 +49,7 @@
 		"@tiptap/extension-strike": "3.20.0",
 		"@tiptap/extension-text": "3.20.0",
 		"@types/node": "25.3.1",
+		"algoliasearch": "5.49.1",
 		"directus-sdk-typegen": "0.2.1",
 		"dotenv": "17.3.1",
 		"eslint": "10.0.2",

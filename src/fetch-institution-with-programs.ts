@@ -1,7 +1,7 @@
 import type { EducationalInstitution, Program, Qualification, Schema } from '@schema'
 
 import { QueryFields, readItem } from '@directus/sdk'
-import { directus } from './client'
+import { directus } from './directus-client'
 import { getNestedRelationships } from './get-nested-relationship'
 
 /**

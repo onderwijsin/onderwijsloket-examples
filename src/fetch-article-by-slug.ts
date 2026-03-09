@@ -14,7 +14,7 @@ import type { JSONContent } from '@tiptap/core'
 import { readItems } from '@directus/sdk'
 import { editorNodeFields } from './editor-nodes'
 import { injectData } from './inject-data'
-import { directus } from './client'
+import { directus } from './directus-client'
 import { getNestedRelationships } from './get-nested-relationship'
 
 /**

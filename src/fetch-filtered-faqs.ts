@@ -2,7 +2,7 @@
 import { readItems } from '@directus/sdk'
 
 // Import a pre-configured Directus client instance
-import { directus } from './client'
+import { directus } from './directus-client'
 
 /**
  * @fileoverview This code example shows how to fetch FAQ items filtered by specific sectors and topics.
