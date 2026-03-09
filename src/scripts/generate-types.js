@@ -13,7 +13,7 @@
  * 7. Runs ESLint --fix to fix any auto-fixable issues
  *
  * @remarks
- * This script only works when the token has admin rights: it should be able to read scheam info including collections, fields and relations.
+ * This script only works when the token has admin rights: it should be able to read schema info including collections, fields and relations.
  *
  * - Requires environment variables: DIRECTUS_URL, DIRECTUS_TOKEN
  * - Run with: `node src/scripts/generate-types.js`
