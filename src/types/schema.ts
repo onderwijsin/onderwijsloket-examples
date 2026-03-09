@@ -600,7 +600,6 @@ export interface EducationalInstitution {
 	/**
 	 * @description Wanneer is de data voor het laatst gesynct vanuit de leverancier
 	 */
-	last_sync?: string | null
 	logo?: DirectusFile | string | null
 	main_location?: Location | string | null
 	/**
@@ -823,11 +822,6 @@ export interface Location {
 	vendor: 'hovi' | 'kiesmbo' | 'onderwijsloket'
 	vestiging_SK123_id?: string | null
 	zip?: string | null
-	has_pending_changes?: boolean | null
-	/**
-	 * @description Wanneer is de data voor het laatst gesynct vanuit de leverancier
-	 */
-	last_sync?: string | null
 	/**
 	 * @required
 	 */
@@ -1355,10 +1349,6 @@ export interface ProgramForm {
 	 * @primaryKey
 	 */
 	id: string
-	/**
-	 * @description Wanneer is de data voor het laatst gesynct vanuit de leverancier
-	 */
-	last_sync?: string | null
 	program_id?: Program | string | null
 	sort?: number | null
 	/**
@@ -1474,10 +1464,6 @@ export interface Program {
 	 * @description generated at runtime as `${product.crebo}_${org.brin}_${location_id}`
 	 */
 	kiesmbo_id?: string | null
-	/**
-	 * @description Wanneer is de data voor het laatst gesynct vanuit de leverancier
-	 */
-	last_sync?: string | null
 	/**
 	 * @required
 	 */
@@ -2090,14 +2076,9 @@ export interface School {
 	/**
 	 * @description Wanneer is de data voor het laatst gesynct vanuit de leverancier
 	 */
-	last_sync?: string | null
-	/**
-	 * @required
-	 */
 	status: 'published' | 'draft' | 'archived'
 	user_created?: DirectusUser | string | null
 	user_updated?: DirectusUser | string | null
-	has_pending_changes?: boolean | null
 }
 
 export interface Season {

@@ -17,6 +17,14 @@ import { injectData } from './inject-data'
 import { directus } from './client'
 import { getNestedRelationships } from './get-nested-relationship'
 
+/**
+ * @fileoverview This code example shows how to fetch an article by its slug, including its relational data,
+ * and inject editor nodes into the body content.
+ *
+ * This example is part of the documentation you can find at
+ * @link https://docs.onderwijsloket.com/guides/directus/advanced-usage#fetching-an-article-by-slug
+ */
+
 const SLUG = 'hoe-word-ik-leerkracht-op-een-basisschool'
 
 const data = await directus.request(
@@ -136,6 +144,9 @@ const bodyWithInjectedData = injectData(
 	item.body as JSONContent,
 )
 
+/**
+ * Flatten junction tables
+ */
 const processedItem = {
 	...item,
 	body: bodyWithInjectedData,

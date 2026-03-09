@@ -25,7 +25,8 @@
 		"generate:types": "node src/scripts/generate-types.js",
 		"prepare": "husky || true",
 		"fetch:faqs": "tsx src/fetch-filtered-faqs.ts",
-		"fetch:article": "tsx src/fetch-article-by-slug.ts"
+		"fetch:article": "tsx src/fetch-article-by-slug.ts",
+		"fetch:institution": "tsx src/fetch-institution-with-programs.ts"
 	},
 	"devDependencies": {
 		"@commitlint/cli": "20.4.2",
