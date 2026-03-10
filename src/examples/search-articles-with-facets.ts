@@ -2,16 +2,20 @@ import { algolia } from './algolia-client'
 
 /**
  * @fileoverview
- * This code example demonstrates how to fetch all available facets for a given Algolia index and perform a search query with selected facets.
- * It also includes an example of how to generate a filter string based on the selected facets.
+ * Demonstrates how to fetch all available facets for a given Algolia index
+ * and perform a search query with selected facets.
+ *
+ * The example also includes a helper for generating a filter string
+ * based on the currently selected facets.
  */
 
 type AlgoliaFacetList = Record<string, Record<string, number>>
 
 /**
  * Fetch all facets for a given Algolia index.
+ *
  * @param indexName - Name of the Algolia index
- * @returns Complete list of facets or null if none found
+ * @returns Complete list of facets, or `null` if none are found
  */
 async function fetchAllFacetsForIndex<T>(indexName: string): Promise<AlgoliaFacetList | null> {
 	const response = await algolia.searchForHits<T>({
@@ -19,8 +23,8 @@ async function fetchAllFacetsForIndex<T>(indexName: string): Promise<AlgoliaFace
 			{
 				indexName,
 				facets: ['*'],
-				hitsPerPage: 0, // We don't need actual hits
-				maxValuesPerFacet: 5000, // We might need to adjust this based on expected facet values
+				hitsPerPage: 0, // We do not need actual hits
+				maxValuesPerFacet: 5000, // Adjust if your dataset contains many facet values
 			},
 		],
 	})
@@ -28,6 +32,7 @@ async function fetchAllFacetsForIndex<T>(indexName: string): Promise<AlgoliaFace
 	const data = response.results[0]
 
 	if (!data || !data.facets) return null
+
 	return data.facets satisfies AlgoliaFacetList
 }
 
@@ -38,12 +43,16 @@ console.log(JSON.stringify(facetData, null, 2))
 console.log(JSON.stringify(facetKeys, null, 2))
 
 /**
- * Create (reactive) variables for your UI to interaction with. These are:
- * - facetState: an object where keys are facet names and values are arrays of selected facet values
- * - query: the current search query string
- * - hitsPerPage: the number of results to show per page
+ * Create example UI state variables.
  *
- * In a real application, you would likely use a state management solution (like React's useState or useReducer) to manage these variables and trigger re-renders when they change.
+ * - `facetState`: object where keys are facet names and values are arrays
+ *   of selected facet values
+ * - `query`: the current search query string
+ * - `hitsPerPage`: number of results per page
+ *
+ * In a real application you would likely use a state management solution
+ * (such as React's `useState` or `useReducer`) to manage this state
+ * and trigger re-renders when it changes.
  */
 const facetState = facetKeys.reduce(
 	(acc, key) => {
@@ -53,7 +62,7 @@ const facetState = facetKeys.reduce(
 	{} as Record<string, string[]>,
 )
 
-// Manually update facetState for the sake of this example
+// Manually update facetState for demonstration purposes
 facetState['qualifications.name'] = ['Onderwijsassistent']
 
 const query = 'onderwijs'
@@ -61,17 +70,21 @@ const MAX_PAGE_SIZE = 500
 const hitsPerPage = 20
 
 /**
- * Generate the current filter string based on selected facets
- * @returns Filter string for Algolia queries
+ * Generate a filter string based on the selected facets.
+ *
+ * @returns Algolia filter string
  */
 const getCurrentFilter = () => {
 	const filters: string[] = []
+
 	facetKeys.forEach((key) => {
 		const selectedValues = facetState[key]
+
 		if (selectedValues.length > 0) {
 			filters.push(...selectedValues.map((value) => `${key}:"${value}"`))
 		}
 	})
+
 	return filters.join(' AND ')
 }
 
@@ -80,12 +93,20 @@ const response = await algolia.searchForHits({
 		{
 			indexName: 'articles',
 			query,
+
 			hitsPerPage: hitsPerPage > MAX_PAGE_SIZE ? MAX_PAGE_SIZE : hitsPerPage,
+
 			facets: ['*'],
 			filters: getCurrentFilter(),
-			attributesToRetrieve: ['id', 'title', 'qualifications.name'], // Only retrieve necessary fields
-			attributesToSnippet: ['bodyString:50'], // Take 50 words from bodyString for highlight snippets
-			attributesToHighlight: ['title'], // Highlight title in the results
+
+			// Retrieve only the fields required for the UI
+			attributesToRetrieve: ['id', 'title', 'qualifications.name'],
+
+			// Generate snippets from body content
+			attributesToSnippet: ['bodyString:50'],
+
+			// Highlight matching text in the title
+			attributesToHighlight: ['title'],
 		},
 	],
 })

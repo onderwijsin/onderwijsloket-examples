@@ -1,10 +1,13 @@
 /**
- * Helper to extract nested relational data from responses by flattening junction tables.
- * Removes the `<key>_id` junction object from the output.
+ * Helper to extract nested relational data from Directus responses
+ * by flattening many-to-many junction tables.
+ *
+ * This removes the `<key>_id` junction object and merges its properties
+ * into the parent object.
  *
  * @template T - The flattened relational object type
- * @param item - The main item containing relational fields with nested `<key>_id` objects
- * @param config - Configuration object specifying the key of the relational field
+ * @param item - The parent item containing relational fields with nested `<key>_id` objects
+ * @param config - Configuration object specifying the relational field key
  * @returns An array of flattened relational objects
  *
  * @example
@@ -26,13 +29,13 @@ export function getNestedRelationships<T>(item: unknown, config: { key: string }
 			const relRecord = rel as Record<string, unknown>
 			const nested = relRecord[idKey]
 
-			// If there's no nested object, return rel as-is.
+			// If there is no nested object, return the relation as-is.
 			if (nested === null || typeof nested !== 'object' || Array.isArray(nested)) {
 				return relRecord as T
 			}
 
-			// Drop the junction field and merge in its properties.
-			// Goodbye junction, you won't be missed. 😈
+			// Remove the junction field and merge its properties.
+			// Goodbye, junction table — you won't be missed. 😈
 			const { [idKey]: _junction, ...rest } = relRecord
 
 			return { ...rest, ...(nested as Record<string, unknown>) } as T

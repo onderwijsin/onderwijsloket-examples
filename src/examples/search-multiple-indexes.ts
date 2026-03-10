@@ -3,13 +3,18 @@ import type { SearchParams } from 'algoliasearch'
 
 /**
  * @fileoverview
- * This code example demonstrates how to query multiple Algolia indexes in a single search request using the Algolia Lite client.
- * It also includes an example of how to handle the response when searching multiple indexes.
+ * Demonstrates how to query multiple Algolia indexes in a single request
+ * using the Algolia Lite client.
+ *
+ * The example also shows how to process the response returned from a
+ * multi-index search.
  */
 
 /**
- * Indexes to search. The order of the indexes in this array determines
- * the order of the results returned by Algolia.
+ * Indexes to search.
+ *
+ * The order of indexes in this array determines the order of the
+ * corresponding results returned by Algolia.
  */
 const INDEXES = [
 	'articles',
@@ -24,9 +29,13 @@ const INDEXES = [
 type IndexName = (typeof INDEXES)[number]
 
 /**
- * Define search parameters per index.
- * These can include attributes to retrieve, highlighting, snippets,
- * and the number of hits per page.
+ * Define search parameters for each index.
+ *
+ * These parameters can include:
+ * - attributes to retrieve
+ * - highlighting configuration
+ * - snippet configuration
+ * - hits per page
  */
 const indexSearchConfig: Record<IndexName, Partial<SearchParams>> = {
 	articles: {
@@ -45,6 +54,7 @@ const indexSearchConfig: Record<IndexName, Partial<SearchParams>> = {
 		attributesToHighlight: ['title'],
 		getRankingInfo: false,
 	},
+
 	faqs: {
 		hitsPerPage: 5,
 		attributesToRetrieve: ['id', 'question'],
@@ -52,6 +62,7 @@ const indexSearchConfig: Record<IndexName, Partial<SearchParams>> = {
 		attributesToHighlight: ['question', 'bodyString'],
 		getRankingInfo: false,
 	},
+
 	videos: {
 		hitsPerPage: 3,
 		attributesToRetrieve: [
@@ -67,6 +78,7 @@ const indexSearchConfig: Record<IndexName, Partial<SearchParams>> = {
 		attributesToHighlight: ['title'],
 		getRankingInfo: false,
 	},
+
 	testimonials: {
 		hitsPerPage: 3,
 		attributesToRetrieve: [
@@ -82,6 +94,7 @@ const indexSearchConfig: Record<IndexName, Partial<SearchParams>> = {
 		attributesToHighlight: ['title'],
 		getRankingInfo: false,
 	},
+
 	podcast_episodes: {
 		hitsPerPage: 3,
 		attributesToRetrieve: [
@@ -97,6 +110,7 @@ const indexSearchConfig: Record<IndexName, Partial<SearchParams>> = {
 		attributesToHighlight: ['title'],
 		getRankingInfo: false,
 	},
+
 	programs: {
 		hitsPerPage: 5,
 		attributesToRetrieve: ['id', 'title', 'path', 'logo', 'qualifications', 'roles'],
@@ -104,6 +118,7 @@ const indexSearchConfig: Record<IndexName, Partial<SearchParams>> = {
 		attributesToHighlight: ['title'],
 		getRankingInfo: false,
 	},
+
 	regional_education_desks: {
 		hitsPerPage: 3,
 		attributesToRetrieve: ['id', 'title', 'path', 'logo', 'sectors', 'regions'],
@@ -137,9 +152,11 @@ const { results } = await algolia.searchForHits({
 console.log(JSON.stringify(results, null, 2))
 
 /**
- * Get the total number of hits for each index, useful for displaying the number of results per index in your UI.
+ * Extract the total number of hits per index.
+ *
+ * This is useful for displaying result counts in the UI
+ * (for example: "Articles (23)", "FAQs (5)", etc.).
  */
-
 const countByIndex = Object.fromEntries(
 	results.map((result, idx) => [selectedIndexes[idx], result.nbHits]),
 )

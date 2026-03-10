@@ -24,14 +24,15 @@
 		"format:fix": "prettier --write .",
 		"generate:types": "node src/scripts/generate-types.js",
 		"prepare": "husky || true",
-		"fetch:faqs": "tsx src/fetch-filtered-faqs.ts",
-		"fetch:article": "tsx src/fetch-article-by-slug.ts",
-		"fetch:institution": "tsx src/fetch-institution-with-programs.ts",
-		"fetch:algolia-token": "tsx src/fetch-algolia-api-key.ts",
-		"search:faqs": "tsx src/search-salary-faqs.ts",
-		"search:articles": "tsx src/search-articles-with-facets.ts",
-		"search:multiple": "tsx src/search-multiple-indexes.ts",
-		"search:programs": "tsx src/search-programs.ts"
+		"fetch:faqs": "tsx src/examples/fetch-filtered-faqs.ts",
+		"fetch:article": "tsx src/examples/fetch-article-by-slug.ts",
+		"fetch:institution": "tsx src/examples/fetch-institution-with-programs.ts",
+		"fetch:algolia-token": "tsx src/examples/fetch-algolia-api-key.ts",
+		"search:faqs": "tsx src/examples/search-salary-faqs.ts",
+		"search:articles": "tsx src/examples/search-articles-with-facets.ts",
+		"search:multiple": "tsx src/examples/search-multiple-indexes.ts",
+		"search:programs": "tsx src/examples/search-programs.ts",
+		"search:desks": "tsx src/examples/search-regional-education-desks.ts"
 	},
 	"devDependencies": {
 		"@algolia/client-common": "5.49.1",

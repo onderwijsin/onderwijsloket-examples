@@ -1,23 +1,24 @@
-// Import the helper to read items from a collection
+// Import the helper used to read items from a collection
 import { readItems } from '@directus/sdk'
 
 // Import a pre-configured Directus client instance
 import { directus } from './directus-client'
 
 /**
- * @fileoverview This code example shows how to fetch FAQ items filtered by specific sectors and topics.
+ * @fileoverview
+ * Demonstrates how to fetch FAQ items filtered by specific sectors and topics.
  *
- * This example is part of the documentation you can find at
- * @link https://docs.onderwijsloket.com/guides/directus/advanced-usage#fetching-filtered-faqs
+ * This example is part of the documentation:
+ * https://docs.onderwijsloket.com/guides/directus/advanced-usage#fetching-filtered-faqs
  */
 
 const data = await directus.request(
 	readItems('faqs', {
-		// Only return the fields needed for the FAQ section
+		// Return only the fields required for the FAQ section
 		fields: [
 			'id', // Unique identifier of the FAQ item
-			'question', // The FAQ question text
-			'answer', // The FAQ answer content
+			'question', // FAQ question text
+			'answer', // FAQ answer content
 		],
 
 		// Apply filters to narrow down the results
@@ -59,5 +60,5 @@ const data = await directus.request(
 	}),
 )
 
-// Log the filtered FAQ results to the console
+// Log the filtered FAQ results
 console.log(JSON.stringify(data, null, 2))

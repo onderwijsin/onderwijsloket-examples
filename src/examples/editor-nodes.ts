@@ -4,6 +4,7 @@ import type { QueryFields } from '@directus/sdk'
 // Import Directus schema types
 import type {
 	Schema, // Full Directus schema
+
 	// Node types
 	Button,
 	Callout,
@@ -26,8 +27,9 @@ import type {
 } from '@schema'
 
 /**
- * Fields to fetch for related content items. Used by both the Mention block
- * and the Related Content List block.
+ * Fields to fetch for related content items.
+ * These are used by both the `Mention` block and the
+ * `RelatedContentList` block.
  */
 
 const relatedArticles = [
@@ -38,6 +40,7 @@ const relatedArticles = [
 	'description',
 	'date_created',
 ] satisfies QueryFields<Schema, Article>
+
 const relatedTestimonials = [
 	'id',
 	'title',
@@ -47,6 +50,7 @@ const relatedTestimonials = [
 	'date_created',
 	{ profiles: [{ profiles_id: ['image'] }] },
 ] satisfies QueryFields<Schema, Testimonial>
+
 const relatedVideos = [
 	'id',
 	'title',
@@ -55,6 +59,7 @@ const relatedVideos = [
 	'video',
 	'date_created',
 ] satisfies QueryFields<Schema, Video>
+
 const relatedPodcastEpisodes = [
 	'id',
 	'title',
@@ -64,6 +69,7 @@ const relatedPodcastEpisodes = [
 	'date_created',
 	{ show: ['artwork'] },
 ] satisfies QueryFields<Schema, PodcastEpisode>
+
 const relatedPodcastShow = [
 	'id',
 	'title',
@@ -73,10 +79,12 @@ const relatedPodcastShow = [
 	'artwork',
 	'date_created',
 ] satisfies QueryFields<Schema, PodcastShow>
+
 const relatedSectors = ['id', 'title', 'slug', 'description', 'date_created'] satisfies QueryFields<
 	Schema,
 	Sector
 >
+
 const relatedPrograms = [
 	'id',
 	'title',
@@ -85,6 +93,7 @@ const relatedPrograms = [
 	'date_created',
 	{ educational_institutions: [{ educational_institutions_id: ['logo'] }] },
 ] satisfies QueryFields<Schema, Program>
+
 const relatedEducationalInstitutions = [
 	'id',
 	'title',
@@ -93,6 +102,7 @@ const relatedEducationalInstitutions = [
 	'logo',
 	'date_created',
 ] satisfies QueryFields<Schema, EducationalInstitution>
+
 const relatedRegionalEducationDesks = [
 	'id',
 	'title',
@@ -102,10 +112,16 @@ const relatedRegionalEducationDesks = [
 	'date_created',
 ] satisfies QueryFields<Schema, RegionalEducationDesk>
 
+/**
+ * Collections that can be referenced inside a Mention block
+ */
 const mentionedCollections = {
 	articles: relatedArticles,
 }
 
+/**
+ * Collections supported by the Related Content List block
+ */
 const relatedContent = {
 	articles: relatedArticles,
 	testimonials: relatedTestimonials,
@@ -119,8 +135,9 @@ const relatedContent = {
 }
 
 /**
- * List fields to fetch for different custom nodes
+ * Fields to fetch for different custom editor nodes
  */
+
 const mentions: QueryFields<Schema, Mention> = [
 	'id',
 	'title',
@@ -156,7 +173,8 @@ const callouts: QueryFields<Schema, Callout> = [
 	'actions',
 	'variant',
 	'description',
-	// Notice that callouts can also have editor nodes inside them
+
+	// Callouts can also contain nested editor nodes
 	{
 		editor_nodes: [
 			'id',
@@ -211,7 +229,8 @@ const related_content_lists: QueryFields<Schema, RelatedContentList> = [
 ]
 
 /**
- * All available custom nodes that can be rendered in the ContentRenderer
+ * All available custom nodes that can be rendered
+ * by the ContentRenderer
  */
 const customNodes = {
 	buttons,
@@ -223,6 +242,9 @@ const customNodes = {
 	mentions,
 }
 
+/**
+ * Fields required to resolve editor nodes and their nested content
+ */
 export const editorNodeFields = [
 	'collection',
 	'id',

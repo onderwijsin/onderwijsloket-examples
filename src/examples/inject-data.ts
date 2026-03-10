@@ -18,14 +18,16 @@ const MAX_DEPTH = 5
 const RELATION_NODE_TYPES = ['relation-block', 'relation-inline-block']
 
 /**
- * Checks if a value is a valid Tiptap document
+ * Checks whether a value is a valid Tiptap document
  */
 const isDoc = (value: unknown): value is JSONContent =>
 	!!value && typeof value === 'object' && (value as { type: string }).type === 'doc'
 
 /**
- * Deep clone helper that works across all browsers
- * Falls back to JSON parse/stringify if structuredClone is unavailable
+ * Deep clone helper that works across browsers.
+ *
+ * Uses `structuredClone` when available and falls back to
+ * `JSON.parse(JSON.stringify(...))` if necessary.
  */
 const deepClone = <T>(obj: T): T => {
 	if (typeof structuredClone !== 'undefined') {
@@ -35,19 +37,20 @@ const deepClone = <T>(obj: T): T => {
 }
 
 /**
- * Converts a given string into a URL-friendly slug.
+ * Converts a string into a URL-friendly slug.
  *
- * This function normalizes the input string by removing secondarys, diacritics,
- * and special characters. It also converts the string to lowercase, trims
- * whitespace, replaces spaces with dashes, and ensures there are no consecutive dashes.
+ * The function normalizes the input string by removing diacritics
+ * and special characters. It also converts the string to lowercase,
+ * trims whitespace, replaces spaces with dashes, and removes
+ * consecutive dashes.
  *
- * @param text - The input string to be slugified.
- * @returns A slugified version of the input string.
+ * @param text - The input string to be slugified
+ * @returns A slugified version of the input string
  */
 function slugify(text: string): string {
 	return text
 		.toString()
-		.normalize('NFD') // Normalize secondarys
+		.normalize('NFD') // Normalize accented characters
 		.replace(/[\u0300-\u036f]/g, '') // Remove diacritics
 		.toLowerCase()
 		.trim()
@@ -57,28 +60,30 @@ function slugify(text: string): string {
 }
 
 /**
- * Injects related `item` data into a Tiptap JSON document.
+ * Injects relational `item` data into a Tiptap JSON document.
  *
- * This function resolves "relation-block" and "relation-inline-block" nodes
- * by attaching their corresponding relational `data` (from `EditorNode[]`).
+ * This function resolves `relation-block` and `relation-inline-block` nodes
+ * by attaching their corresponding relational `data` from the provided
+ * `EditorNode[]`.
  *
  * It also supports nested structures:
- * - If a related item contains its own Tiptap document (e.g. which is the case
- *   for callouts with `editor_nodes`), the function recurses into that document.
- * - If that related item also includes nested `editor_nodes`, these are added
+ *
+ * - If a related item contains its own Tiptap document (for example,
+ *   callouts with `editor_nodes`), the function recurses into that document.
+ * - If the related item also includes nested `editor_nodes`, these are added
  *   to the data pool for deeper lookups.
  *
- * Additionally generates IDs for heading nodes for navigation purposes (can be opted
- * out of).
+ * Additionally, the function can generate slug-based IDs for heading nodes,
+ * which can be used for navigation (for example anchor links in a table of contents).
  *
- * A global recursion depth safeguard (`MAX_DEPTH`) prevents runaway loops.
+ * A global recursion depth safeguard (`MAX_DEPTH`) prevents runaway recursion.
  *
  * @param data - The list of available relational nodes
  * @param document - The Tiptap JSON document to process
- * @param primaryKeyField - The field used to match relation IDs (defaults to "id")
- * @param itemField - The field inside each node containing the relational payload (defaults to "item")
+ * @param primaryKeyField - Field used to match relation IDs (default: `"id"`)
+ * @param itemField - Field inside each node containing the relational payload (default: `"item"`)
  * @param depth - Current recursion depth (internal use)
- * @param generateHeadingIds - Whether we should assign slug IDs to headings
+ * @param generateHeadingIds - Whether heading nodes should receive slug IDs
  */
 export const injectData = (
 	data: EditorNode[],
@@ -120,7 +125,7 @@ export const injectData = (
 			if (related?.[itemField]) {
 				const itemData = deepClone(related[itemField]) as Record<string, unknown>
 
-				// Handle nested docs inside related items
+				// Handle nested documents inside related items
 				for (const [key, value] of Object.entries(itemData)) {
 					if (isDoc(value)) {
 						const nestedData = Array.isArray(itemData.editor_nodes)
@@ -143,7 +148,7 @@ export const injectData = (
 		}
 
 		/** -------------------------
-		 * Heading slugs
+		 * Heading slug generation
 		 * -------------------------- */
 		if (node.type === 'heading' && !node.attrs?.id && generateHeadingIds) {
 			const text = generateText(node, [
@@ -185,7 +190,7 @@ export const injectData = (
 		 * Children
 		 * -------------------------- */
 		if (Array.isArray(node.content)) {
-			// IMPORTANT: propagate the SAME availableData from this level
+			// Important: propagate the same availableData from this level
 			node.content = node.content
 				.map((child) => walk(child, availableData, nodeDepth + 1, docDepth))
 				.filter(Boolean) as JSONContent[]

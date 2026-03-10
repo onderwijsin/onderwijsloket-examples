@@ -18,11 +18,12 @@ import { directus } from './directus-client'
 import { getNestedRelationships } from './get-nested-relationship'
 
 /**
- * @fileoverview This code example shows how to fetch an article by its slug, including its relational data,
+ * @fileoverview
+ * Demonstrates how to fetch an article by its slug, including relational data,
  * and inject editor nodes into the body content.
  *
- * This example is part of the documentation you can find at
- * @link https://docs.onderwijsloket.com/guides/directus/advanced-usage#fetching-an-article-by-slug
+ * This example is part of the documentation:
+ * https://docs.onderwijsloket.com/guides/directus/advanced-usage#fetching-an-article-by-slug
  */
 
 const SLUG = 'hoe-word-ik-leerkracht-op-een-basisschool'
@@ -30,7 +31,7 @@ const SLUG = 'hoe-word-ik-leerkracht-op-een-basisschool'
 const data = await directus.request(
 	readItems('articles', {
 		filter: {
-			// Filter results based on slug value
+			// Filter results by slug
 			slug: { _eq: SLUG },
 		},
 		fields: [
@@ -48,10 +49,11 @@ const data = await directus.request(
 			'date_updated',
 			'seo',
 			'english',
+
 			{
 				/**
 				 * Relational data used by the editor
-				 * @see https://docs.onderwijsloket.com/guides/misc/content-documents
+				 * https://docs.onderwijsloket.com/guides/misc/content-documents
 				 */
 				editor_nodes: editorNodeFields,
 			},
@@ -126,36 +128,51 @@ const data = await directus.request(
 	}),
 )
 
-// Since slug values are unique, we can assume the first item is the correct article.
+// Slug values are unique, so the first item can safely be assumed
+// to be the requested article.
 const item = data[0]
 
 if (!item) {
-	// Handle missing article
 	throw new Error('Article not found')
 }
 
 /**
- * Inject editor nodes into the body content
- * @see https://docs.onderwijsloket.com/guides/misc/content-documents#injecting-relational-data-into-the-json-document
+ * Inject relational editor node data into the body JSON document.
+ *
+ * https://docs.onderwijsloket.com/guides/misc/content-documents#injecting-relational-data-into-the-json-document
  */
 const bodyWithInjectedData = injectData(
 	item.editor_nodes,
-	// The directus typegen lib JsonValue type is not compatible with tiptap's JSONContent, so we need to cast it here
+	// The Directus typegen library's JsonValue type is not compatible with
+	// Tiptap's JSONContent type, so we cast it here.
 	item.body as JSONContent,
 )
 
 /**
- * Flatten junction tables
+ * Flatten many-to-many junction tables
  */
 const processedItem = {
 	...item,
 	body: bodyWithInjectedData,
-	authors: getNestedRelationships<Partial<Author & { image: string }>>(item, { key: 'authors' }),
-	topics: getNestedRelationships<Partial<Topic>>(item, { key: 'topics' }),
-	sectors: getNestedRelationships<Partial<Sector>>(item, { key: 'sectors' }),
-	roles: getNestedRelationships<Partial<Role>>(item, { key: 'roles' }),
-	tracks: getNestedRelationships<Partial<Track>>(item, { key: 'tracks' }),
-	qualifications: getNestedRelationships<Partial<Qualification>>(item, { key: 'qualifications' }),
+
+	authors: getNestedRelationships<Partial<Author & { image: string }>>(item, {
+		key: 'authors',
+	}),
+	topics: getNestedRelationships<Partial<Topic>>(item, {
+		key: 'topics',
+	}),
+	sectors: getNestedRelationships<Partial<Sector>>(item, {
+		key: 'sectors',
+	}),
+	roles: getNestedRelationships<Partial<Role>>(item, {
+		key: 'roles',
+	}),
+	tracks: getNestedRelationships<Partial<Track>>(item, {
+		key: 'tracks',
+	}),
+	qualifications: getNestedRelationships<Partial<Qualification>>(item, {
+		key: 'qualifications',
+	}),
 	documents: getNestedRelationships<Document & { asset: Partial<DirectusFile> }>(item, {
 		key: 'documents',
 	}),
