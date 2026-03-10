@@ -47,8 +47,8 @@ You can request API access here:
 Clone the repository and install dependencies:
 
 ```bash
-git clone https://github.com/onderwijsin/owl-examples.git
-cd owl-examples
+git clone https://github.com/onderwijsin/onderwijsloket-examples.git
+cd onderwijsloket-examples
 pnpm install
 ```
 
